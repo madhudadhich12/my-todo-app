@@ -19,22 +19,22 @@ export const TodoList: React.FC<TodoListProps> = ({
   const [editText, setEditText] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Focus input when entering edit mode
+  
   useEffect(() => {
     if (editingId && inputRef.current) {
       inputRef.current.focus();
     }
   }, [editingId]);
 
-  // Start editing a todo
+ 
   const handleEdit = (todo: Todo) => {
     setEditingId(todo.id);
     setEditText(todo.text);
   };
 
-  // Save edited todo
+  
   const handleSave = (id: string) => {
-    if (editText.trim() === "") return; // prevent empty text
+    if (editText.trim() === "") return; 
     updateTodo(id, editText);
     setEditingId(null);
   };
